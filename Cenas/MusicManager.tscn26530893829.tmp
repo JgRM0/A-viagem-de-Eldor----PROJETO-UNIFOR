@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dbhml8jvscxk5"]
+
+[ext_resource type="AudioStream" uid="uid://b18pgko04m52r" path="res://Assets Super Mario Bros/Music/wagon.ogg" id="1_1ny5p"]
+[ext_resource type="Script" uid="uid://ba2c5sr0v0wqw" path="res://Cenas/MusicManager.gd" id="1_u3ojc"]
+
+[node name="MusicManager" type="Node"]
+script = ExtResource("1_u3ojc")
+
+[node name="Player" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_1ny5p")

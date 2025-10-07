@@ -1,0 +1,54 @@
+[gd_scene load_steps=4 format=3 uid="uid://bibhes4ldctk6"]
+
+[ext_resource type="Script" uid="uid://b403xge043xhk" path="res://Cenas/gameover.gd" id="1_64ur2"]
+[ext_resource type="FontFile" uid="uid://dm3ch1vmt4ixr" path="res://Assets Super Mario Bros/Fonts/font.ttf" id="1_3775n"]
+[ext_resource type="Texture2D" uid="uid://c21oo7vikjgu" path="res://Assets Super Mario Bros/Captura de tela 2025-10-06 222400.png" id="1_typ5a"]
+
+[node name="GameOver" type="Node"]
+script = ExtResource("1_64ur2")
+
+[node name="fundo cinza" type="Sprite2D" parent="."]
+position = Vector2(687.9999, 209.00012)
+scale = Vector2(36.489357, 34.103703)
+texture = ExtResource("1_typ5a")
+
+[node name="Label2" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -952.0
+offset_top = -238.0
+offset_right = 922.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("1_3775n")
+theme_override_font_sizes/font_size = 44
+text = "Eldor foi capturado pelos esqueletos malignos
+ele nunca mais viu sua casa.
+A culpa é sua, vamos tentar denovo?"
+horizontal_alignment = 1
+
+[node name="Play" type="Button" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -89.0
+offset_top = 24.0
+offset_right = 90.0
+offset_bottom = 94.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("1_3775n")
+theme_override_font_sizes/font_size = 32
+text = "Sim!
+"
+
+[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]

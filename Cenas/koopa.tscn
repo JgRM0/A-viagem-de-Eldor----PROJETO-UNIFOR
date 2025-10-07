@@ -1,0 +1,122 @@
+[gd_scene load_steps=18 format=3 uid="uid://b0eyv4s511k4j"]
+
+[ext_resource type="Script" uid="uid://doi60hufsardx" path="res://Cenas/koopa.gd" id="1_amv0p"]
+[ext_resource type="Texture2D" uid="uid://cm5aagn1h5v37" path="res://Assets Super Mario Bros/Fantasy Skeleton Enemies/Mage death.png" id="2_xcbc3"]
+[ext_resource type="Texture2D" uid="uid://b7fcdvr0fou4" path="res://Assets Super Mario Bros/Fantasy Skeleton Enemies/Mage walk.png" id="3_amv0p"]
+[ext_resource type="Shape2D" uid="uid://xmwegrsws616" path="res://Collisions/koopa_full.tres" id="4_lejpl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkhfp"]
+atlas = ExtResource("2_xcbc3")
+region = Rect2(0, 0, 46, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lejpl"]
+atlas = ExtResource("2_xcbc3")
+region = Rect2(46, 0, 46, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0sr4"]
+atlas = ExtResource("2_xcbc3")
+region = Rect2(92, 0, 46, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1oet"]
+atlas = ExtResource("2_xcbc3")
+region = Rect2(138, 0, 46, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5qmeo"]
+atlas = ExtResource("2_xcbc3")
+region = Rect2(184, 0, 46, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4wmi4"]
+atlas = ExtResource("2_xcbc3")
+region = Rect2(230, 0, 46, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2x6tr"]
+atlas = ExtResource("3_amv0p")
+region = Rect2(0, 0, 47, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7blsb"]
+atlas = ExtResource("3_amv0p")
+region = Rect2(47, 0, 47, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sdm2h"]
+atlas = ExtResource("3_amv0p")
+region = Rect2(94, 0, 47, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejwr6"]
+atlas = ExtResource("3_amv0p")
+region = Rect2(141, 0, 47, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vt7g8"]
+atlas = ExtResource("3_amv0p")
+region = Rect2(188, 0, 47, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i6nym"]
+atlas = ExtResource("3_amv0p")
+region = Rect2(235, 0, 47, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p0sr4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkhfp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lejpl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p0sr4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1oet")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5qmeo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4wmi4")
+}],
+"loop": true,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2x6tr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7blsb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sdm2h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ejwr6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vt7g8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i6nym")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="Koopa" type="Area2D"]
+collision_layer = 4
+collision_mask = 9
+script = ExtResource("1_amv0p")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_p0sr4")
+animation = &"death"
+autoplay = "walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = ExtResource("4_lejpl")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+target_position = Vector2(0, 12)
+collision_mask = 2
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

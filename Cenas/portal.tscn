@@ -1,0 +1,56 @@
+[gd_scene load_steps=10 format=3 uid="uid://bwlmfafb10w3a"]
+
+[ext_resource type="Texture2D" uid="uid://d2p18bj76webu" path="res://Assets Super Mario Bros/Portal/portal1_frame_1.png" id="1_b0ohk"]
+[ext_resource type="Texture2D" uid="uid://dltxm4au84n6d" path="res://Assets Super Mario Bros/Portal/portal1_frame_2.png" id="2_486f1"]
+[ext_resource type="Texture2D" uid="uid://dpm4y0ov8mf8k" path="res://Assets Super Mario Bros/Portal/portal1_frame_3.png" id="3_udg4l"]
+[ext_resource type="Texture2D" uid="uid://8oq5dopamuas" path="res://Assets Super Mario Bros/Portal/portal1_frame_4.png" id="4_qm46l"]
+[ext_resource type="Texture2D" uid="uid://dvu3dywji2k1j" path="res://Assets Super Mario Bros/Portal/portal1_frame_5.png" id="5_e413n"]
+[ext_resource type="Texture2D" uid="uid://cloacj0cnpoii" path="res://Assets Super Mario Bros/Portal/portal1_frame_6.png" id="6_xlus1"]
+[ext_resource type="Texture2D" uid="uid://bp3j5ycrnhskc" path="res://Assets Super Mario Bros/Portal/portal1_frame_7.png" id="7_lspnr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hr3j7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_b0ohk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_486f1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_udg4l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_qm46l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_e413n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_xlus1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_lspnr")
+}],
+"loop": true,
+"name": &"Portal",
+"speed": 12.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b0ohk"]
+radius = 34.0
+height = 82.0
+
+[node name="Portal" type="Area2D"]
+collision_layer = 5
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-30.5, -29.5)
+scale = Vector2(2.015625, 1.984375)
+sprite_frames = SubResource("SpriteFrames_hr3j7")
+animation = &"Portal"
+autoplay = "Portal"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-30, -29)
+shape = SubResource("CapsuleShape2D_b0ohk")

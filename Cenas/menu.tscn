@@ -1,0 +1,137 @@
+[gd_scene load_steps=5 format=3 uid="uid://ct2tqkmjx4taq"]
+
+[ext_resource type="FontFile" uid="uid://dm3ch1vmt4ixr" path="res://Assets Super Mario Bros/Fonts/font.ttf" id="1_pveh2"]
+[ext_resource type="Script" uid="uid://b8t47hn37cu5t" path="res://Cenas/menu.gd" id="1_u1n12"]
+[ext_resource type="Texture2D" uid="uid://uufu6xgme4t1" path="res://Assets Super Mario Bros/Captura de tela 2025-10-06 221005.png" id="3_vpgfy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eheat"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_vpgfy")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u1n12")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1047.9999, 742.00006)
+scale = Vector2(2.7140427, 2.7706618)
+sprite_frames = SubResource("SpriteFrames_eheat")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 281.0
+offset_top = -400.0
+offset_right = -348.0
+offset_bottom = -327.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("1_pveh2")
+theme_override_font_sizes/font_size = 60
+text = "- A viagem de Eldor"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Play" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -382.0
+offset_top = 31.0
+offset_right = -273.0
+offset_bottom = 78.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("1_pveh2")
+theme_override_font_sizes/font_size = 32
+text = "Sim!
+"
+
+[node name="Quit" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 168.0
+offset_top = 30.0
+offset_right = 267.0
+offset_bottom = 77.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("1_pveh2")
+theme_override_font_sizes/font_size = 32
+text = "Não..."
+
+[node name="labelTempo" type="Label" parent="."]
+layout_mode = 0
+offset_right = 1160.0
+offset_bottom = 142.0
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("1_pveh2")
+theme_override_font_sizes/font_size = 45
+
+[node name="timerGameOver" type="Timer" parent="."]
+wait_time = 120.0
+autostart = true
+
+[node name="tempoRestante" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -5.0
+offset_right = 5.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_pveh2")
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -952.0
+offset_top = -238.0
+offset_right = 922.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("1_pveh2")
+theme_override_font_sizes/font_size = 44
+text = "Eldor comprou seus equipamentos e agora
+ com os sábios conselhos do vendedor Goblin
+ Eldor se sente preparado para voltar para casa.
+E você? Está pronto para ajudar nosso herói Eldor?"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]

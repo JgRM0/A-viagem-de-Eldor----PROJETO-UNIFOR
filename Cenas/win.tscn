@@ -1,0 +1,64 @@
+[gd_scene load_steps=6 format=3 uid="uid://btyqg7ydqbasw"]
+
+[ext_resource type="Script" uid="uid://c8i87l8u3i1hl" path="res://Cenas/win.gd" id="1_l3ugb"]
+[ext_resource type="Texture2D" uid="uid://cip8lhqcuu2s" path="res://Assets Super Mario Bros/sala.jpg" id="1_oiaax"]
+[ext_resource type="Texture2D" uid="uid://bgdi1f2q3yymm" path="res://Assets Super Mario Bros/oak_woods_v1.0/character/sleeping_char.png" id="2_l3ugb"]
+[ext_resource type="FontFile" uid="uid://dm3ch1vmt4ixr" path="res://Assets Super Mario Bros/Fonts/font.ttf" id="3_uaums"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t01t0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_l3ugb")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="WIN" type="Node"]
+script = ExtResource("1_l3ugb")
+
+[node name="Sala" type="Sprite2D" parent="."]
+position = Vector2(991.5, 528.00006)
+scale = Vector2(3.3146968, 1.7731631)
+texture = ExtResource("1_oiaax")
+
+[node name="Sono boa" type="AnimatedSprite2D" parent="."]
+position = Vector2(876.00006, 738)
+scale = Vector2(13.095853, 11.379833)
+sprite_frames = SubResource("SpriteFrames_t01t0")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 421.0
+offset_top = 271.0
+offset_right = 1545.0
+offset_bottom = 629.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("3_uaums")
+theme_override_font_sizes/font_size = 55
+text = "Eldor conseguiu voltar para o seu mundo e
+ dormir no seu sofá quentinho.
+Obrigado por ajuda-lo!"
+horizontal_alignment = 1
+
+[node name="Quit" type="Button" parent="Label"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -39.0
+offset_top = 101.0
+offset_right = 86.0
+offset_bottom = 148.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("3_uaums")
+theme_override_font_sizes/font_size = 32
+text = "Sair."
+
+[connection signal="pressed" from="Label/Quit" to="." method="_on_quit_pressed"]
